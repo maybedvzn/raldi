@@ -1,0 +1,240 @@
+gdjs.level1Code = {};
+gdjs.level1Code.localVariables = [];
+gdjs.level1Code.GDplayerObjects1= [];
+gdjs.level1Code.GDplayerObjects2= [];
+gdjs.level1Code.GDfloorObjects1= [];
+gdjs.level1Code.GDfloorObjects2= [];
+gdjs.level1Code.GDbrickwallObjects1= [];
+gdjs.level1Code.GDbrickwallObjects2= [];
+gdjs.level1Code.GDwoodObjects1= [];
+gdjs.level1Code.GDwoodObjects2= [];
+gdjs.level1Code.GDbasic_9595guyObjects1= [];
+gdjs.level1Code.GDbasic_9595guyObjects2= [];
+gdjs.level1Code.GDbookObjects1= [];
+gdjs.level1Code.GDbookObjects2= [];
+gdjs.level1Code.GDnotebook_9595countObjects1= [];
+gdjs.level1Code.GDnotebook_9595countObjects2= [];
+
+
+gdjs.level1Code.mapOfGDgdjs_9546level1Code_9546GDplayerObjects1Objects = Hashtable.newFrom({"player": gdjs.level1Code.GDplayerObjects1});
+gdjs.level1Code.mapOfGDgdjs_9546level1Code_9546GDbrickwallObjects1Objects = Hashtable.newFrom({"brickwall": gdjs.level1Code.GDbrickwallObjects1});
+gdjs.level1Code.mapOfGDgdjs_9546level1Code_9546GDwoodObjects1Objects = Hashtable.newFrom({"wood": gdjs.level1Code.GDwoodObjects1});
+gdjs.level1Code.mapOfGDgdjs_9546level1Code_9546GDplayerObjects1Objects = Hashtable.newFrom({"player": gdjs.level1Code.GDplayerObjects1});
+gdjs.level1Code.mapOfGDgdjs_9546level1Code_9546GDbookObjects1Objects = Hashtable.newFrom({"book": gdjs.level1Code.GDbookObjects1});
+gdjs.level1Code.eventsList0 = function(runtimeScene) {
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtsExt__MousePointerLock__isPointerLocked.func(runtimeScene, (typeof eventsFunctionContext !== 'undefined' ? eventsFunctionContext : undefined));
+if (isConditionTrue_0) {
+gdjs.copyArray(runtimeScene.getObjects("player"), gdjs.level1Code.GDplayerObjects1);
+{for(var i = 0, len = gdjs.level1Code.GDplayerObjects1.length ;i < len;++i) {
+    gdjs.level1Code.GDplayerObjects1[i].setAngle(gdjs.level1Code.GDplayerObjects1[i].getAngle() + (gdjs.evtsExt__MousePointerLock__MovementX.func(runtimeScene, (typeof eventsFunctionContext !== 'undefined' ? eventsFunctionContext : undefined)) / 20));
+}
+}}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+isConditionTrue_0 = !(gdjs.evtsExt__MousePointerLock__isPointerLocked.func(runtimeScene, (typeof eventsFunctionContext !== 'undefined' ? eventsFunctionContext : undefined)));
+}
+if (isConditionTrue_0) {
+{gdjs.evtsExt__MousePointerLock__RequestPointerLock.func(runtimeScene, (typeof eventsFunctionContext !== 'undefined' ? eventsFunctionContext : undefined));
+}}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+{
+gdjs.copyArray(runtimeScene.getObjects("player"), gdjs.level1Code.GDplayerObjects1);
+{gdjs.evtsExt__FirstPersonCamera__LookFromObjectEyes.func(runtimeScene, gdjs.level1Code.mapOfGDgdjs_9546level1Code_9546GDplayerObjects1Objects, "", (typeof eventsFunctionContext !== 'undefined' ? eventsFunctionContext : undefined));
+}{gdjs.scene3d.camera.setCameraZ(runtimeScene, gdjs.scene3d.camera.getCameraZ(runtimeScene, "", 0) + ((( gdjs.level1Code.GDplayerObjects1.length === 0 ) ? 0 :gdjs.level1Code.GDplayerObjects1[0].getBehavior("Object3D").getDepth())), "", 0);
+}}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+{
+gdjs.copyArray(runtimeScene.getObjects("brickwall"), gdjs.level1Code.GDbrickwallObjects1);
+gdjs.copyArray(runtimeScene.getObjects("player"), gdjs.level1Code.GDplayerObjects1);
+{for(var i = 0, len = gdjs.level1Code.GDplayerObjects1.length ;i < len;++i) {
+    gdjs.level1Code.GDplayerObjects1[i].getBehavior("Jump3D").SeparateFromPlatforms(gdjs.level1Code.mapOfGDgdjs_9546level1Code_9546GDbrickwallObjects1Objects, "Object3D", (typeof eventsFunctionContext !== 'undefined' ? eventsFunctionContext : undefined));
+}
+}}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+{
+gdjs.copyArray(runtimeScene.getObjects("player"), gdjs.level1Code.GDplayerObjects1);
+gdjs.copyArray(runtimeScene.getObjects("wood"), gdjs.level1Code.GDwoodObjects1);
+{for(var i = 0, len = gdjs.level1Code.GDplayerObjects1.length ;i < len;++i) {
+    gdjs.level1Code.GDplayerObjects1[i].getBehavior("Jump3D").SeparateFromPlatforms(gdjs.level1Code.mapOfGDgdjs_9546level1Code_9546GDwoodObjects1Objects, "Object3D", (typeof eventsFunctionContext !== 'undefined' ? eventsFunctionContext : undefined));
+}
+}}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isKeyPressed(runtimeScene, "w");
+if (isConditionTrue_0) {
+gdjs.copyArray(runtimeScene.getObjects("player"), gdjs.level1Code.GDplayerObjects1);
+{for(var i = 0, len = gdjs.level1Code.GDplayerObjects1.length ;i < len;++i) {
+    gdjs.level1Code.GDplayerObjects1[i].getBehavior("Walk3D").SimulateMoveForwardKey((typeof eventsFunctionContext !== 'undefined' ? eventsFunctionContext : undefined));
+}
+}}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isKeyPressed(runtimeScene, "s");
+if (isConditionTrue_0) {
+gdjs.copyArray(runtimeScene.getObjects("player"), gdjs.level1Code.GDplayerObjects1);
+{for(var i = 0, len = gdjs.level1Code.GDplayerObjects1.length ;i < len;++i) {
+    gdjs.level1Code.GDplayerObjects1[i].getBehavior("Walk3D").SimulateMoveBackwardKey((typeof eventsFunctionContext !== 'undefined' ? eventsFunctionContext : undefined));
+}
+}}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isKeyPressed(runtimeScene, "a");
+if (isConditionTrue_0) {
+gdjs.copyArray(runtimeScene.getObjects("player"), gdjs.level1Code.GDplayerObjects1);
+{for(var i = 0, len = gdjs.level1Code.GDplayerObjects1.length ;i < len;++i) {
+    gdjs.level1Code.GDplayerObjects1[i].getBehavior("Walk3D").SimulateMoveLeftKey((typeof eventsFunctionContext !== 'undefined' ? eventsFunctionContext : undefined));
+}
+}}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isKeyPressed(runtimeScene, "d");
+if (isConditionTrue_0) {
+gdjs.copyArray(runtimeScene.getObjects("player"), gdjs.level1Code.GDplayerObjects1);
+{for(var i = 0, len = gdjs.level1Code.GDplayerObjects1.length ;i < len;++i) {
+    gdjs.level1Code.GDplayerObjects1[i].getBehavior("Walk3D").SimulateMoveRightKey((typeof eventsFunctionContext !== 'undefined' ? eventsFunctionContext : undefined));
+}
+}}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isKeyPressed(runtimeScene, "Space");
+if (isConditionTrue_0) {
+gdjs.copyArray(runtimeScene.getObjects("player"), gdjs.level1Code.GDplayerObjects1);
+{for(var i = 0, len = gdjs.level1Code.GDplayerObjects1.length ;i < len;++i) {
+    gdjs.level1Code.GDplayerObjects1[i].getBehavior("Jump3D").SimulateJumpKey((typeof eventsFunctionContext !== 'undefined' ? eventsFunctionContext : undefined));
+}
+}}
+
+}
+
+
+{
+
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.runtimeScene.sceneJustBegins(runtimeScene);
+if (isConditionTrue_0) {
+{gdjs.evtTools.sound.playMusic(runtimeScene, "school.mp3", true, 100, 1);
+}}
+
+}
+
+
+{
+
+gdjs.copyArray(runtimeScene.getObjects("book"), gdjs.level1Code.GDbookObjects1);
+gdjs.copyArray(runtimeScene.getObjects("player"), gdjs.level1Code.GDplayerObjects1);
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.object.distanceTest(gdjs.level1Code.mapOfGDgdjs_9546level1Code_9546GDplayerObjects1Objects, gdjs.level1Code.mapOfGDgdjs_9546level1Code_9546GDbookObjects1Objects, 310, false);
+if (isConditionTrue_0) {
+isConditionTrue_0 = false;
+isConditionTrue_0 = gdjs.evtTools.input.isMouseButtonReleased(runtimeScene, "Left");
+}
+if (isConditionTrue_0) {
+{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "yctp2", false);
+}}
+
+}
+
+
+};
+
+gdjs.level1Code.func = function(runtimeScene) {
+runtimeScene.getOnceTriggers().startNewFrame();
+
+gdjs.level1Code.GDplayerObjects1.length = 0;
+gdjs.level1Code.GDplayerObjects2.length = 0;
+gdjs.level1Code.GDfloorObjects1.length = 0;
+gdjs.level1Code.GDfloorObjects2.length = 0;
+gdjs.level1Code.GDbrickwallObjects1.length = 0;
+gdjs.level1Code.GDbrickwallObjects2.length = 0;
+gdjs.level1Code.GDwoodObjects1.length = 0;
+gdjs.level1Code.GDwoodObjects2.length = 0;
+gdjs.level1Code.GDbasic_9595guyObjects1.length = 0;
+gdjs.level1Code.GDbasic_9595guyObjects2.length = 0;
+gdjs.level1Code.GDbookObjects1.length = 0;
+gdjs.level1Code.GDbookObjects2.length = 0;
+gdjs.level1Code.GDnotebook_9595countObjects1.length = 0;
+gdjs.level1Code.GDnotebook_9595countObjects2.length = 0;
+
+gdjs.level1Code.eventsList0(runtimeScene);
+
+return;
+
+}
+
+gdjs['level1Code'] = gdjs.level1Code;
